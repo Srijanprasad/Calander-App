@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="Event Calendar">
+
+        <!-- New Event Button -->
+        <lightning-button 
+            label="New Event" 
+            onclick={handleNew}>
+        </lightning-button>
+
+        <!-- Event List -->
+        <template for:each={events} for:item="evt">
+            <div key={evt.Id} class="slds-box slds-m-top_small">
+                <b>{evt.Name}</b>
+                <p>{evt.Start_DateTime__c}</p>
+
+                <lightning-button 
+                    label="Delete"
+                    data-id={evt.Id}
+                    onclick={handleDelete}>
+                </lightning-button>
+            </div>
+        </template>
+
+    </lightning-card>
+
+    <!-- 🔴 MODAL -->
+    <template if:true={showModal}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">New Event</h2>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <lightning-record-edit-form 
+                        object-api-name="Event__c"
+                        onsuccess={handleSuccess}>
+
+                        <lightning-input-field field-name="Name"></lightning-input-field>
+                        <lightning-input-field field-name="Start_DateTime__c"></lightning-input-field>
+                        <lightning-input-field field-name="End_DateTime__c"></lightning-input-field>
+                        <lightning-input-field field-name="Status__c"></lightning-input-field>
+                        <lightning-input-field field-name="Type__c"></lightning-input-field>
+
+                        <div class="slds-m-top_medium">
+                            <lightning-button type="submit" label="Save" variant="brand"></lightning-button>
+                            <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                        </div>
+
+                    </lightning-record-edit-form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>
